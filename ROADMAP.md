@@ -13,12 +13,12 @@
 - [x] Verify clean `npm run build` and push all changes to `main`
 
 ## Phase 2: Supabase Backend, WR- Duels & Leaderboard
-- [x] Design Supabase SQL schema (`duel_rooms`, `duel_players`, `duel_answers`, `leaderboard_entries`) in `supabase/schema.sql`
+- [x] Design and apply Supabase SQL schema (`duel_rooms`, `duel_players`, `duel_answers`, `leaderboard_entries`) in `supabase/schema.sql`
 - [x] Implement real-time `WR-` Duel rooms (matchmaking, live score sync, room state, active players) using Supabase Realtime
 - [x] Build global Leaderboard (`Sıralama`)
 - [ ] Implement full gameplay for `Kaşif`, `Günün Kelimesi`, and `Antrenman` modes
 
 ## Phase 3: Production Deployment & X/Twitter Beta Launch
-- [ ] Deploy to Vercel with production environment variables
-- [ ] Add OpenGraph / Twitter Card meta tags and shareable Turkish result cards
+- [x] Configure Vercel SPA rewrites (`vercel.json`) and push to `main` for auto-deploy
+- [x] Add OpenGraph / Twitter Card meta tags in `index.html`
 - [ ] Launch closed/open beta on X (Twitter) and monitor in-app browser KPIs via `/admin`
