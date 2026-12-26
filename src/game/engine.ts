@@ -60,3 +60,11 @@ export function calculateQuestionPoints(
   const penalty = revealedCount * LETTER_REVEAL_COST;
   return Math.max(0, base - penalty);
 }
+
+export function getQuestionsByIds(ids: string[]): WordQuestion[] {
+  const byId = new Map(allQuestions.map((q) => [q.id, q]));
+  const matched = ids
+    .map((id) => byId.get(id))
+    .filter((q): q is WordQuestion => Boolean(q));
+  return matched.length > 0 ? matched : buildSoloRoundDeck();
+}

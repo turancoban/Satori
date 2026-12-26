@@ -23,6 +23,12 @@ import {
 import { normalizeTurkishAnswer, splitTurkishLetters } from '../game/turkish';
 import type { QuestionOutcome } from '../game/types';
 import { finishGameSession, startGameSession } from '../lib/analytics';
+import {
+  getOrCreatePlayerId,
+  getStoredDisplayName,
+  saveStoredDisplayName,
+} from '../lib/duelService';
+import { submitLeaderboardScore } from '../lib/leaderboardService';
 
 function formatTimer(seconds: number): string {
   const safe = Math.max(0, seconds);
@@ -49,6 +55,9 @@ export function SoloGame() {
   const [outcomes, setOutcomes] = useState<QuestionOutcome[]>([]);
   const [roundFinished, setRoundFinished] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [nickname, setNickname] = useState(() => getStoredDisplayName());
+  const [scoreSaved, setScoreSaved] = useState(false);
+  const [savingScore, setSavingScore] = useState(false);
 
   const sessionIdRef = useRef<string | null>(null);
   const startedAtRef = useRef<number>(0);
@@ -214,8 +223,38 @@ export function SoloGame() {
     setFeedbackMsg(null);
     setOutcomes([]);
     setRoundFinished(false);
+    setScoreSaved(false);
     startedAtRef.current = Date.now();
     sessionIdRef.current = startGameSession('solo');
+  };
+
+  const handleSaveToLeaderboard = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (scoreSaved || savingScore) return;
+    setSavingScore(true);
+    try {
+      const cleanName = nickname.trim() || 'Oyuncu';
+      saveStoredDisplayName(cleanName);
+      const solvedCount = outcomes.filter((o) => o.solved).length;
+      const elapsed = Math.min(
+        SOLO_ROUND_DURATION_SECONDS,
+        SOLO_ROUND_DURATION_SECONDS - timeLeft,
+      );
+      await submitLeaderboardScore({
+        playerId: getOrCreatePlayerId(),
+        displayName: cleanName,
+        mode: 'solo',
+        score,
+        correctCount: solvedCount,
+        totalQuestions: deck.length,
+        durationSeconds: elapsed,
+      });
+      setScoreSaved(true);
+    } catch {
+      // Keep UI responsive even if offline
+    } finally {
+      setSavingScore(false);
+    }
   };
 
   const handleExit = () => {
@@ -291,7 +330,37 @@ export function SoloGame() {
             </div>
           </div>
 
-          <div className="w-full flex flex-col gap-2.5 pt-2">
+          <form
+            onSubmit={handleSaveToLeaderboard}
+            className="w-full flex items-center gap-2 rounded-2xl bg-navy-900 border border-navy-700 p-2.5"
+          >
+            <label htmlFor="solo-leaderboard-name" className="sr-only">
+              Sıralama için takma adın
+            </label>
+            <input
+              id="solo-leaderboard-name"
+              type="text"
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              placeholder="Takma adın..."
+              maxLength={24}
+              disabled={scoreSaved}
+              className="flex-1 rounded-xl bg-navy-950 border border-navy-700 px-3 py-2 text-xs font-bold text-white placeholder:text-slate-500 focus:outline-none focus:border-gold-400"
+            />
+            <button
+              type="submit"
+              disabled={scoreSaved || savingScore}
+              className="rounded-xl bg-ice-400/20 border border-ice-400/40 px-3.5 py-2 font-display text-xs font-extrabold text-ice-200 hover:bg-ice-400/30 disabled:opacity-60 transition"
+            >
+              {scoreSaved
+                ? 'Kaydedildi'
+                : savingScore
+                  ? 'Kaydediliyor...'
+                  : 'Sıralamaya Ekle'}
+            </button>
+          </form>
+
+          <div className="w-full flex flex-col gap-2.5 pt-1">
             <button
               type="button"
               onClick={handleRestart}
@@ -299,6 +368,15 @@ export function SoloGame() {
             >
               <RotateCcw className="w-5 h-5" aria-hidden="true" />
               Tekrar Oyna
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/leaderboard')}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-navy-800 border border-gold-500/30 py-3 font-display text-base font-bold text-gold-300 hover:border-gold-400/60 transition"
+            >
+              <Trophy className="w-4 h-4" aria-hidden="true" />
+              Sıralamayı Gör
             </button>
 
             <button
