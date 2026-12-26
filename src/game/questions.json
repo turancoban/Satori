@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "answer": "GÜNEŞ",
+    "clue": "Dünya'mızı ısıtan ve aydınlatan en büyük yıldız.",
+    "category": "Doğa",
+    "difficulty": 1
+  },
+  {
+    "id": "q02",
+    "answer": "ÇİÇEK",
+    "clue": "Bitkilerin güzel kokulu ve renkli üreme organı.",
+    "category": "Doğa",
+    "difficulty": 1
+  },
+  {
+    "id": "q03",
+    "answer": "KAŞIK",
+    "clue": "Çorba veya sulu yemek içmek için kullanılan mutfak gereci.",
+    "category": "Günlük Yaşam",
+    "difficulty": 1
+  },
+  {
+    "id": "q04",
+    "answer": "ŞEHİR",
+    "clue": "Nüfusu yoğun, ticaret ve kültür merkezlerinin bulunduğu yerleşim yeri.",
+    "category": "Coğrafya",
+    "difficulty": 1
+  },
+  {
+    "id": "q05",
+    "answer": "YAĞMUR",
+    "clue": "Bulutlardan yeryüzüne su damlacıkları hâlinde düşen yağış.",
+    "category": "Doğa",
+    "difficulty": 2
+  },
+  {
+    "id": "q06",
+    "answer": "KÖPRÜ",
+    "clue": "İki yakayı birbirine bağlayan geçit yapısı.",
+    "category": "Mimari",
+    "difficulty": 2
+  },
+  {
+    "id": "q07",
+    "answer": "RÜZGAR",
+    "clue": "Havanın yüksek basınçtan alçak basınca doğru hareketi, yel.",
+    "category": "Doğa",
+    "difficulty": 2
+  },
+  {
+    "id": "q08",
+    "answer": "ÖĞRENCİ",
+    "clue": "Bir okulda veya kursta eğitim gören kimse, talebe.",
+    "category": "Eğitim",
+    "difficulty": 2
+  },
+  {
+    "id": "q09",
+    "answer": "IŞILTILI",
+    "clue": "Parlak bir biçimde ışık saçan, pırıl pırıl.",
+    "category": "Sıfat",
+    "difficulty": 3
+  },
+  {
+    "id": "q10",
+    "answer": "GÖKYÜZÜ",
+    "clue": "Yeryüzünden yukarıya bakıldığında görülen sonsuz mavi boşluk, sema.",
+    "category": "Doğa",
+    "difficulty": 3
+  },
+  {
+    "id": "q11",
+    "answer": "YAZILIM",
+    "clue": "Bir bilgisayara belirli görevleri yaptıran programların tümü.",
+    "category": "Teknoloji",
+    "difficulty": 3
+  },
+  {
+    "id": "q12",
+    "answer": "ÇEKİRDEK",
+    "clue": "Meyvelerin içinde bulunan tohum veya atomun merkez bölgesi.",
+    "category": "Bilim",
+    "difficulty": 3
+  },
+  {
+    "id": "q13",
+    "answer": "ÖZGÜRLÜK",
+    "clue": "Herhangi bir kısıtlamaya bağlı olmaksızın düşünme ve davranma durumu.",
+    "category": "Kavram",
+    "difficulty": 4
+  },
+  {
+    "id": "q14",
+    "answer": "KÜTÜPHANE",
+    "clue": "Kitapların derlenip okurların hizmetine sunulduğu sessiz bilgi yuvası.",
+    "category": "Kültür",
+    "difficulty": 4
+  },
+  {
+    "id": "q15",
+    "answer": "AĞIRBAŞLI",
+    "clue": "Davranışlarında ölçülü, olgun ve vakur kimse.",
+    "category": "Sıfat",
+    "difficulty": 4
+  },
+  {
+    "id": "q16",
+    "answer": "YERYÜZÜ",
+    "clue": "Üzerinde yaşadığımız toprak ve denizlerin oluşturduğu dış kabuk.",
+    "category": "Coğrafya",
+    "difficulty": 4
+  },
+  {
+    "id": "q17",
+    "answer": "BAŞÖĞRETMEN",
+    "clue": "Yeni Türk harflerinin öğretilmesinde öncülük eden Gazi Mustafa Kemal Atatürk'ün unvanı.",
+    "category": "Tarih",
+    "difficulty": 5
+  },
+  {
+    "id": "q18",
+    "answer": "ÇAĞDAŞLAŞMA",
+    "clue": "Bulunulan çağın bilgi, bilim ve uygarlık düzeyine ulaşma süreci.",
+    "category": "Kavram",
+    "difficulty": 5
+  },
+  {
+    "id": "q19",
+    "answer": "İÇTENLİK",
+    "clue": "Yapmacıksız, gönülden gelen samimi davranış.",
+    "category": "Duygu",
+    "difficulty": 5
+  },
+  {
+    "id": "q20",
+    "answer": "DÜŞÜNÜRLÜK",
+    "clue": "Derin fikirler üretme ve felsefi sorgulama uğraşı.",
+    "category": "Felsefe",
+    "difficulty": 5
+  }
+]
